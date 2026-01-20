@@ -7,6 +7,7 @@ This project demonstrates BDD test automation using:
 - **Cucumber** for BDD feature files
 - **Playwright** for UI automation
 - **REST Assured** for API testing
+- **Axe Core** for accessibility testing
 
 ## Project Structure
 ```
@@ -18,23 +19,27 @@ src/
 │   └── utils/              # Utility classes
 │       ├── ConfigReader.java
 │       ├── PlaywrightManager.java
-│       └── APIHelper.java
+│       ├── APIHelper.java
+│       └── AccessibilityHelper.java
 ├── test/
 │   ├── java/com/automation/
 │   │   ├── runners/        # Test runner classes
 │   │   │   ├── TestRunner.java
 │   │   │   ├── GoogleHomePageRunner.java
 │   │   │   ├── GoogleLoginPageRunner.java
-│   │   │   └── APITestRunner.java
+│   │   │   ├── APITestRunner.java
+│   │   │   └── AccessibilityTestRunner.java
 │   │   └── stepdefinitions/ # Cucumber step definitions
 │   │       ├── GoogleHomePageSteps.java
 │   │       ├── GoogleLoginPageSteps.java
-│   │       └── APITestSteps.java
+│   │       ├── APITestSteps.java
+│   │       └── AccessibilityTestSteps.java
 │   └── resources/
 │       ├── features/       # Cucumber feature files
 │       │   ├── google_home_page.feature
 │       │   ├── google_login_page.feature
-│       │   └── api_tests.feature
+│       │   ├── api_tests.feature
+│       │   └── google_home_accessibility.feature
 │       ├── config/         # Configuration files
 │       │   ├── application.properties
 │       │   └── credentials.properties
@@ -63,6 +68,15 @@ src/
    - DELETE requests
    - Custom headers and authentication tokens
    - Response validation
+
+### Accessibility Testing
+4. **Google Home Page Accessibility Tests** (`google_home_accessibility.feature`)
+   - Verify no critical accessibility violations
+   - Verify no serious accessibility violations
+   - Test search box accessibility
+   - Verify WCAG 2.1 Level A compliance
+   - Verify WCAG 2.1 Level AA compliance
+   - Generate comprehensive accessibility reports
 
 ## Prerequisites
 - Java 11 or higher
@@ -119,6 +133,9 @@ mvn clean verify -Dtest=GoogleLoginPageRunner
 
 # Run API tests only
 mvn clean verify -Dtest=APITestRunner
+
+# Run Accessibility tests only
+mvn clean verify -Dtest=AccessibilityTestRunner
 ```
 
 ### Run with Headless Browser
@@ -155,6 +172,13 @@ After running tests, Serenity generates detailed HTML reports:
 - Custom headers
 - JSON request bodies
 - Response validation
+
+### Accessibility Testing with Axe
+- Automated WCAG 2.1 compliance testing
+- Critical and serious violation detection
+- Element-specific accessibility scanning
+- Detailed violation reports with recommendations
+- Support for Level A and AA standards
 
 ### Serenity BDD Integration
 - Detailed test reports
